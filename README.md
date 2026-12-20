@@ -133,6 +133,9 @@ The architecture is based on the following steps:
      <img src="Pictures/Data%20Transformation%20(Silver%20folder).png" alt="image" width="400" height="auto">
 
 ## Azure Databricks (Transformation) <a name="azure-databricks"></a>
+
+> **Code format:** the Databricks notebooks are stored in Databricks source format (`.py`). Open them from a Databricks Git folder and they load as notebooks; on GitHub they read as plain Python.
+
 ### Objective: <a name="objective-databricks"></a>
 <p align="justify">The <b>purpose of the silver layer</b> in a data lake, using <b>Azure Databricks</b>, is to <b>provide cleaned, enriched, and transformed data</b> that is ready for further analytics and business intelligence processes. It acts as an intermediary between the raw ingested data (bronze layer) and the final, highly curated data (gold layer).</p> 
 
@@ -180,7 +183,7 @@ The development notebook consists of the following four parts:
    - Visualize results using Databricks built-in visualization tools.
 
 You can view the notebook here:  
-[**Development Notebook**](Codes/Dev%20-%20Databricks%20Transformations%20(Silver_layer).ipynb)
+[**Development Notebook**](Codes/Databricks/silver_transformations_dev.py)
 
 ### Production Notebook: <a name="production-notebook"></a>
 
@@ -193,7 +196,7 @@ You can view the notebook here:
 - **Quick Sales Analysis section removed:** Since it was only relevant for development and not part of the production pipeline.
 
 You can view the notebook here:  
-[**Production Notebook**](Codes/Prod%20-%20Databricks%20Transformations%20(Silver_layer).ipynb)
+[**Production Notebook**](Codes/Databricks/silver_transformations_prod.py)
 
 
 ## Azure Synapse Analytics (Serving) <a name="azure-synapse-analytics"></a>

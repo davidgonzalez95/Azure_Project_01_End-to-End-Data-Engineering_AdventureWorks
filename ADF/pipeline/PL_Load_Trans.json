@@ -15,7 +15,7 @@
                 },
                 "userProperties": [],
                 "typeProperties": {
-                    "notebookPath": "/Users/<your-user>/AdventureWorks/Prod - Databricks Transformations (Silver_layer)"
+                    "notebookPath": "/Users/<your-user>/AdventureWorks/silver_transformations_prod"
                 },
                 "linkedServiceName": {
                     "referenceName": "AzureDatabricks",
