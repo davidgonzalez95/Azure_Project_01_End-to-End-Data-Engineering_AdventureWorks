@@ -1,0 +1,4 @@
+# Language statistics shown by GitHub
+*.py linguist-language=Python
+*.sql linguist-language=TSQL
+Data/** linguist-vendored
