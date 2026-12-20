@@ -1,0 +1,20 @@
+{
+    "name": "AzureDatabricks",
+    "properties": {
+        "annotations": [],
+        "type": "AzureDatabricks",
+        "typeProperties": {
+            "domain": "https://<databricks-workspace>.azuredatabricks.net",
+            "accessToken": {
+                "type": "AzureKeyVaultSecret",
+                "store": {
+                    "referenceName": "<key-vault-linked-service>",
+                    "type": "LinkedServiceReference"
+                },
+                "secretName": "databricks-access-token"
+            },
+            "existingClusterId": "<cluster-id-of-AWProjectCluster>"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/linkedservices"
+}

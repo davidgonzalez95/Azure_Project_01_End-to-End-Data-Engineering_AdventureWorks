@@ -1,0 +1,31 @@
+{
+    "name": "ds_git_dynamic",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "httplinkedservice",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "p_rel_url": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "DelimitedText",
+        "typeProperties": {
+            "location": {
+                "type": "HttpServerLocation",
+                "relativeUrl": {
+                    "value": "@dataset().p_rel_url",
+                    "type": "Expression"
+                }
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+        },
+        "schema": []
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

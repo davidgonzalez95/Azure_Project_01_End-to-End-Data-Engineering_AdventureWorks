@@ -40,7 +40,7 @@
 
 ## Data Architecture <a name="data-architecture"></a>
 
-<img src="https://github.com/davidgonzalez95/End-to-End-Data-Engineering-on-Azure-Project/blob/main/Pictures/Architecture_Project_01.png" alt="image" width="550" height="auto">
+<img src="Pictures/Architecture_Project_01.png" alt="image" width="550" height="auto">
 
 ## Azure Data Factory (Ingestion and Orchestration) <a name="azure-data-factory"></a>
 ### Objective <a name="objective-adf"></a>
@@ -49,33 +49,36 @@
 
 ### Pipeline Architecture <a name="pipeline-architecture"></a>
 
+> **Pipeline code:** the Data Factory resources (linked services, datasets, pipelines) are in [`ADF/`](ADF), in the layout Data Factory uses with Git integration. They were rebuilt from the screenshots below; see [ADF/README.md](ADF/README.md) for the placeholders to fill in.
+
+
 <p align="justify">A <b>modular pipeline structure</b> was chosen to improve reusability, maintainability, and scalability. By breaking processes into smaller modules, updates and reuse can be done without affecting the main workflow. It also allows for more efficient error management, optimizes performance by enabling parallel execution, and enhances the understanding of the workflow. This modular approach also <b>simplifies version control</b> and deployment of specific changes without disrupting the overall system.</p>
 
 The architecture is based on the following steps:
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Production.png" alt="image" width="500" height="auto">
+<img src="Pictures/PL_Production.png" alt="image" width="500" height="auto">
 
 #### **1- PL_Extract_Raw_Data:** <a name="pl_extract_raw_data"></a>
 
 <p align="justify">Extracting all Adventures Works folders in GitHub, by using a <b>dynamic copy parameter to extract the path URL and file destination</b> within a forEach activity that reads the corresponding url address and loads the data through a json file placed in the Lookup Activity.</p>
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data.png" alt="image" width="500" height="auto">
+<img src="Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data.png" alt="image" width="500" height="auto">
 
 ##### **Steps:**
   - **Creation a Dynamic Copy Activity:**
     
      **1- Creation of source connection:**
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_CopyActivity_source.png" alt="image" width="500" height="auto">    
+     <img src="Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_CopyActivity_source.png" alt="image" width="500" height="auto">    
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_CopyActivity_source_inside.png" alt="image" width="500" height="auto">
+     <img src="Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_CopyActivity_source_inside.png" alt="image" width="500" height="auto">
 
 
      **2- Creation of sink connection:**
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_CopyActivity_sink.png" alt="image" width="500" height="auto">
+     <img src="Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_CopyActivity_sink.png" alt="image" width="500" height="auto">
      
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_CopyActivity_sink_inside.png" alt="image" width="600" height="auto">
+     <img src="Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_CopyActivity_sink_inside.png" alt="image" width="600" height="auto">
 
 
   - **Creation of LookUp Activity by using json parameter:**
@@ -85,49 +88,49 @@ The architecture is based on the following steps:
        - **p_sink_folder:** Target folder in the ADLS Gen2 bronze layer.  
        - **p_sink_file:** Target file name and format.
 
-         Then it is uploaded it into our Data Lake in the parameters folder. [Format of JSON](https://github.com/davidgonzalez95/End-to-End-Data-Engineering-on-Azure-Project/blob/main/Codes/Dynamic_Pipeline.json)
+         Then it is uploaded it into our Data Lake in the parameters folder. [Format of JSON](Codes/Dynamic_Pipeline.json)
 
 
      **2- Create a LookUp Activity:**    
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_LookUp_source_inside.png" alt="image" width="700" height="auto">
+     <img src="Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_LookUp_source_inside.png" alt="image" width="700" height="auto">
      
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_LookUp_source.png" alt="image" width="500" height="auto">
+     <img src="Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_LookUp_source.png" alt="image" width="500" height="auto">
 
      
   - **Creation of forEach Activity and put inside the Dynamic Copy:** (Extract the values from the LookUp Activity which uses the json script)
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_forEach_settings.png" alt="image" width="480" height="auto">
+     <img src="Pictures/PL_Extract_Raw_Data/PL_Extract_Raw_Data_forEach_settings.png" alt="image" width="480" height="auto">
 
   - **PL_Extract_Data results:**
 
      **Bronze Folder:**
 
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/Data%20Ingestion%20(Bronze%20folder).png" alt="image" width="500" height="auto">
+     <img src="Pictures/Data%20Ingestion%20(Bronze%20folder).png" alt="image" width="500" height="auto">
 
 #### **2- PL_Trans_Load:**<a name="pl_trans_load"></a>
 
 <p align="justify">In this pipeline, an extraction of the transformations made in the notebook <b>Prod - Databricks Transformations (Silver_layer)</b> has been carried out.</p>
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Load_Trans/PL_Load_Trans.png" alt="image" width="250" height="auto">
+<img src="Pictures/PL_Load_Trans/PL_Load_Trans.png" alt="image" width="250" height="auto">
 
 ##### **Steps:**
   - **Creation an Access Token inside of Databricks:**
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Load_Trans/PL_Load_Trans_databricks_linked_Access_Token.png" alt="image" width="500" height="auto">
+     <img src="Pictures/PL_Load_Trans/PL_Load_Trans_databricks_linked_Access_Token.png" alt="image" width="500" height="auto">
 
   - **Creation a Databricks connection:**
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Load_Trans/PL_Load_Trans_databricks_linked.png" alt="image" width="500" height="auto">
+     <img src="Pictures/PL_Load_Trans/PL_Load_Trans_databricks_linked.png" alt="image" width="500" height="auto">
 
   - **Creation a Notebook Activity:**
     
-     <img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/PL_Load_Trans/PL_Load_Trans_settings.png" alt="image" width="400" height="auto">
+     <img src="Pictures/PL_Load_Trans/PL_Load_Trans_settings.png" alt="image" width="400" height="auto">
 
   - **PL_Trans_Load results:**
    
      **Silver Folder:**
 
-     <img src="https://github.com/davidgonzalez95/End-to-End-Data-Engineering-on-Azure-Project/blob/main/Pictures/Data%20Transformation%20(Silver%20folder).png" alt="image" width="400" height="auto">
+     <img src="Pictures/Data%20Transformation%20(Silver%20folder).png" alt="image" width="400" height="auto">
 
 ## Azure Databricks (Transformation) <a name="azure-databricks"></a>
 ### Objective: <a name="objective-databricks"></a>
@@ -177,7 +180,7 @@ The development notebook consists of the following four parts:
    - Visualize results using Databricks built-in visualization tools.
 
 You can view the notebook here:  
-[**Development Notebook**](https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Codes/Dev%20-%20Databricks%20Transformations%20(Silver_layer).ipynb)
+[**Development Notebook**](Codes/Dev%20-%20Databricks%20Transformations%20(Silver_layer).ipynb)
 
 ### Production Notebook: <a name="production-notebook"></a>
 
@@ -190,7 +193,7 @@ You can view the notebook here:
 - **Quick Sales Analysis section removed:** Since it was only relevant for development and not part of the production pipeline.
 
 You can view the notebook here:  
-[**Production Notebook**](https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Codes/Prod%20-%20Databricks%20Transformations%20(Silver_layer).ipynb)
+[**Production Notebook**](Codes/Prod%20-%20Databricks%20Transformations%20(Silver_layer).ipynb)
 
 
 ## Azure Synapse Analytics (Serving) <a name="azure-synapse-analytics"></a>
@@ -211,7 +214,7 @@ After transforming the data in the **Silver layer**, the processed data is struc
 3. **Creating Views for Data Access**
 Views were created on top of the data stored in the silver layer to simplify querying and present the data in a consumable format. These views are based on OPENROWSET, which allows querying data directly from the Data Lake.
 You can view the full Synapse sql script here:  
-[Azure Synapse Views](https://github.com/davidgonzalez95/End-to-End-Data-Engineering-on-Azure-Project/blob/main/Codes/Azure%20Synapse%20(Views).sql)
+[Azure Synapse Views](Codes/Azure%20Synapse%20(Views).sql)
 
 5. **Setting Up External Data Sources**
 To access data from the Data Lake and load it into the Synapse environment, external data sources were configured:
@@ -246,11 +249,11 @@ To access data from the Data Lake and load it into the Synapse environment, exte
 6. **Creating External Tables**
 External tables were created to allow Synapse to access Parquet files stored in the Data Lake while enabling structured querying within Synapse.
 - Create External Table for Sales Data:
-  [Azure Synapse External Tables](https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Codes/Azure%20Synapse%20(External%20Tables).sql)
+  [Azure Synapse External Tables](Codes/Azure%20Synapse%20(External%20Tables).sql)
    
-7. **Result in Served data store (gold)**: [Final gold files](https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/tree/main/Data/Results)
+7. **Result in Served data store (gold)**: [Final gold files](Data/Results)
 
-   ![image](https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/KPIs%20(Gold%20Folder).png)
+   ![image](Pictures/KPIs%20(Gold%20Folder).png)
 
 ## Power BI (Visualization) <a name="power-bi"></a>
 ### Objective: <a name="objective-powerbi"></a>
@@ -260,7 +263,7 @@ Visualize and report the processed data.
 1. Use Microsoft Power BI to retrieve data directly from the gold folder by using Data lake connection, ensuring that the data is automatically refreshed through the cloud pipeline.
 2. Build an interactive dashboard showcasing sales data and insights.
 
-### Visualizations: <a name="visualizations"></a> [Dashboard](https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Codes/Dashboard_PowerBI.pbix)
+### Visualizations: <a name="visualizations"></a> [Dashboard](Codes/Dashboard_PowerBI.pbix)
 
-<img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/Dashboard_Power_BI_Product.png" alt="image" width="500" height="auto">
-<img src="https://github.com/davidgonzalez95/Azure_Project_01_End-to-End-Data-Engineering_AdventureWorks/blob/main/Pictures/Dashboard_Power_BI_Countries.png" alt="image" width="500" height="auto">
+<img src="Pictures/Dashboard_Power_BI_Product.png" alt="image" width="500" height="auto">
+<img src="Pictures/Dashboard_Power_BI_Countries.png" alt="image" width="500" height="auto">

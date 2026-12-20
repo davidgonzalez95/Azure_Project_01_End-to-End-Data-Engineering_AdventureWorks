@@ -1,0 +1,39 @@
+{
+    "name": "ds_sink_dynamic",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "storagedatalake",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "p_sink_folder": {
+                "type": "string"
+            },
+            "p_file_name": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "DelimitedText",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "fileSystem": "bronze",
+                "folderPath": {
+                    "value": "@dataset().p_sink_folder",
+                    "type": "Expression"
+                },
+                "fileName": {
+                    "value": "@dataset().p_file_name",
+                    "type": "Expression"
+                }
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "quoteChar": "\""
+        },
+        "schema": []
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}
