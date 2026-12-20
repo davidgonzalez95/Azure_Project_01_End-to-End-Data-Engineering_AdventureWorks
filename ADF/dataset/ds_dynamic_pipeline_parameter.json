@@ -1,0 +1,20 @@
+{
+    "name": "ds_dynamic_pipeline_parameter",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "storagedatalake",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "Json",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "fileName": "Dynamic_Pipeline.json",
+                "fileSystem": "parameters"
+            }
+        },
+        "schema": {}
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}
